@@ -2,7 +2,7 @@
 
 Our CS-110 semester project at NUST SEECS. It's a C++ program that runs in the terminal and lets you test trading ideas on PSX stock data.
 
-Team Sprocketeers: Hassan Nadeem, M. Abdullah, M Huzaifa Asim
+Team Sprocketeers: Hassan Nadeem (TEAM LEAD), M. Abdullah, M Huzaifa Asim
 
 ## What is this
 
