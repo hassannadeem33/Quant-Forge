@@ -1,7 +1,6 @@
 //  Shared constants and data arrays used by EVERYONE.
 //  Do not rename or resize anything here without telling the group.
 
-
 //  RULES 
 //  1. Returns are decimals: 0.05 means 5%
 //  2. All calculations use DAILY numbers. Convert to yearly only when printing.
@@ -10,7 +9,6 @@
 //  5. Stock number s refers to the same stock in every array
 //  6. Every function that takes an array also takes its length n
 //  7. A stock with n prices has n - 1 returns
-//
 
 
 #pragma once
@@ -18,8 +16,8 @@
 #include <string>
 using namespace std;
 
-// constants
-const int MAX_STOCKS = 10;           // most stocks we can load at once
+// Constants 
+const int MAX_STOCKS = 32;          // KSE-30 stocks (30) + the index + 1 spare
 const int MAX_DAYS = 800;            // most days of prices per stock
 
 const int TRADING_DAYS = 252;        // trading days in one year (for annualizing)
@@ -29,7 +27,7 @@ const double CONFIDENCE = 0.95;      // default confidence level for VaR
 const double TRADE_COST = 0.0015;    // 0.15% cost on every trade
 const double SLIPPAGE = 0.0005;      // 0.05% slippage on every trade
 
-//Shared data
+//Shared data 
 // prices[s][d]  = price of stock s on day d
 // returns[s][d] = return of stock s between day d and day d+1
 string names[MAX_STOCKS];                // names[0] = "HBL", names[1] = "OGDC" ...
