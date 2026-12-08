@@ -59,34 +59,20 @@ void printBacktestSummary(string strategyName, string stockName, double initialC
     }
 
     cout << fixed << setprecision(2);
-    cout << "
---------------------------------------------------
-";
-    cout << "Backtest Report: " << strategyName << " (" << stockName << ")
-";
-    cout << "--------------------------------------------------
-";
-    cout << "Days simulated:     " << daysTested << "
-";
-    cout << "Initial capital:    PKR " << initialCapital << "
-";
-    cout << "Final capital:      PKR " << finalCapital << "
-";
-    cout << "Total return:       " << totalReturn * 100.0 << "%
-";
-    cout << "Annualized return:  " << annualizedReturn * 100.0 << "%
-";
-    cout << "Max drawdown:       " << maxDD * 100.0 << "%
-";
-    cout << "Completed trades:   " << totalTrades << "
-";
-    cout << "Win rate:           " << winRate * 100.0 << "%
-";
+    cout << "\n--------------------------------------------------\n";
+    cout << "Backtest Report: " << strategyName << " (" << stockName << ")\n";
+    cout << "--------------------------------------------------\n";
+    cout << "Days simulated:     " << daysTested << "\n";
+    cout << "Initial capital:    PKR " << initialCapital << "\n";
+    cout << "Final capital:      PKR " << finalCapital << "\n";
+    cout << "Total return:       " << totalReturn * 100.0 << "%\n";
+    cout << "Annualized return:  " << annualizedReturn * 100.0 << "%\n";
+    cout << "Max drawdown:       " << maxDD * 100.0 << "%\n";
+    cout << "Completed trades:   " << totalTrades << "\n";
+    cout << "Win rate:           " << winRate * 100.0 << "%\n";
     cout << "Transaction cost:   " << TRADE_COST * 100.0 << "% + "
-         << SLIPPAGE * 100.0 << "% slippage per side
-";
-    cout << "--------------------------------------------------
-";
+         << SLIPPAGE * 100.0 << "% slippage per side\n";
+    cout << "--------------------------------------------------\n";
 }
 
 // Strategy 1: Buy and Hold
@@ -355,55 +341,41 @@ double backtestMomentumBreakout(const double priceArr[], int n, int lookback,
 // Interactive runner called from main.cpp -> runBacktest()
 void runBacktestMenu(int stockIndex) {
     if (stockIndex < 0 || stockIndex >= numStocks) {
-        cout << "Invalid stock selection.
-";
+        cout << "Invalid stock selection.\n";
         return;
     }
 
     int n = numDays[stockIndex];
     if (n < 30) {
         cout << "Not enough historical data for " << names[stockIndex]
-             << " (need at least 30 days, found " << n << ").
-";
+             << " (need at least 30 days, found " << n << ").\n";
         return;
     }
 
     double initialCapital = 100000.0;
-    cout << "
-Enter starting capital in PKR (e.g., 100000): ";
+    cout << "\nEnter starting capital in PKR (e.g., 100000): ";
     cin >> initialCapital;
     if (cin.fail() || initialCapital <= 0.0) {
         cin.clear();
-        cin.ignore(1000, '
-');
-        cout << "Invalid amount. Defaulting to PKR 100,000.
-";
+        cin.ignore(1000, '\n');
+        cout << "Invalid amount. Defaulting to PKR 100,000.\n";
         initialCapital = 100000.0;
     }
 
-    cout << "
-Select a Backtesting Strategy for " << names[stockIndex] << ":
-";
-    cout << "1. Buy & Hold (Benchmark)
-";
-    cout << "2. SMA Crossover (10-day / 30-day)
-";
-    cout << "3. Mean Reversion (20-day Z-Score <= -1.5)
-";
-    cout << "4. Momentum Breakout (20-day High/Low Channel)
-";
-    cout << "5. Compare All 4 Strategies
-";
+    cout << "\nSelect a Backtesting Strategy for " << names[stockIndex] << ":\n";
+    cout << "1. Buy & Hold (Benchmark)\n";
+    cout << "2. SMA Crossover (10-day / 30-day)\n";
+    cout << "3. Mean Reversion (20-day Z-Score <= -1.5)\n";
+    cout << "4. Momentum Breakout (20-day High/Low Channel)\n";
+    cout << "5. Compare All 4 Strategies\n";
     cout << "Choice: ";
 
     int stratChoice = 1;
     cin >> stratChoice;
     if (cin.fail() || stratChoice < 1 || stratChoice > 5) {
         cin.clear();
-        cin.ignore(1000, '
-');
-        cout << "Invalid choice. Running Buy & Hold.
-";
+        cin.ignore(1000, '\n');
+        cout << "Invalid choice. Running Buy & Hold.\n";
         stratChoice = 1;
     }
 
