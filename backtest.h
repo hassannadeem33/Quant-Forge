@@ -59,9 +59,7 @@ void printBacktestSummary(string strategyName, string stockName, double initialC
     }
 
     cout << fixed << setprecision(2);
-    cout << "\n--------------------------------------------------\n";
     cout << "Backtest Report: " << strategyName << " (" << stockName << ")\n";
-    cout << "--------------------------------------------------\n";
     cout << "Days simulated:     " << daysTested << "\n";
     cout << "Initial capital:    PKR " << initialCapital << "\n";
     cout << "Final capital:      PKR " << finalCapital << "\n";
@@ -72,11 +70,11 @@ void printBacktestSummary(string strategyName, string stockName, double initialC
     cout << "Win rate:           " << winRate * 100.0 << "%\n";
     cout << "Transaction cost:   " << TRADE_COST * 100.0 << "% + "
          << SLIPPAGE * 100.0 << "% slippage per side\n";
-    cout << "--------------------------------------------------\n";
 }
 
 // Strategy 1: Buy and Hold
 // Buys on day 0 at close (with slippage + trade cost) and sells on day n-1
+//FIRST STRAT
 double backtestBuyAndHold(const double priceArr[], int n, double initialCapital,
                           int &totalTrades, int &winningTrades, double &maxDD) {
     totalTrades = 0;
