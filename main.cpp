@@ -14,7 +14,7 @@
 #include "common.h"
 
 
-//#include "data.h"    
+#include "data.h"    
 // #include "stats.h"        // UNCOMMENT when Abdullah pushes stats.h
 // #include "risk.h"         // UNCOMMENT when Abdullah pushes risk.h
 // #include "portfolio.h"    // UNCOMMENT when Huzaifa pushes portfolio.h
