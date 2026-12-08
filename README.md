@@ -32,7 +32,15 @@ Run it from the QuantForge folder, otherwise it can't find the data files.
 
 ## Data
 
-Each stock is a text file in `data/` with one closing price per line, oldest first. About 3 years of daily prices per stock. All stocks use the same dates.
+Each stock is a CSV file in `data/` named TICKER.csv with the columns
+Date,Open,High,Low,Close,Volume, oldest first. There are 28 KMI-30 stocks,
+752 trading days each, from 2023-12-08 to 2026-12-04, with identical dates.
+data.h reads only the Date and Close columns.
+
+Source: Yahoo Finance, downloaded once. Cleaned by removing glitch rows
+and by adjusting earlier prices for splits and bonus issues that Yahoo did
+not adjust (MARI, LUCK, SYS, MTL). Prices before a split are therefore
+smaller adjusted numbers. ENGROH and HUBC were not available.
 
 ## Code
 
