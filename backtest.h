@@ -6,8 +6,8 @@
 
 using namespace std;
 
-// Helper: calculates simple moving average ending at index endIdx (inclusive)
-// Uses ONLY prices[endIdx - window + 1] through prices[endIdx] -> zero lookahead
+// Helper calculates simple moving average ending at index endIdx (inclusive) refering to common.h here
+// zero lookahead, forward bias thing prevention
 double calcSMA(const double priceArr[], int n, int endIdx, int window) {
     if (window <= 0 || endIdx < window - 1 || endIdx >= n) {
         return 0.0;
