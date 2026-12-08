@@ -18,7 +18,7 @@
 // #include "stats.h"        // UNCOMMENT when Abdullah pushes stats.h
 #include "risk.h"         // UNCOMMENT when Abdullah pushes risk.h
 // #include "portfolio.h"    // UNCOMMENT when Huzaifa pushes portfolio.h
-// #include "backtest.h"     // UNCOMMENT when backtest.h is ready
+#include "backtest.h"     // UNCOMMENT when backtest.h is ready
 // #include "montecarlo.h"   // UNCOMMENT when Huzaifa pushes montecarlo.h
 
 using namespace std;
