@@ -67,7 +67,7 @@ int pickStock() {
 }
 
 
-// ---------- menu options ----------
+//menu options
 
 void analyzeStock() {
     int s = pickStock();
@@ -130,14 +130,14 @@ void buildPortfolio() {
         return;
     }
     cout << "\nPortfolio is not added yet.\n";
-    // Huzaifa's portfolio functions get called from here
+    // portfolio functions get called from here
 }
 
 void runBacktest() {
     int s = pickStock();
     if (s == -1) return;
     cout << "\nBacktest is not added yet.\n";
-    // Hassan's backtest functions get called from here
+    // backtest functions get called from here
 }
 
 void riskReport() {
@@ -146,7 +146,7 @@ void riskReport() {
 
     cout << "\nRisk report: " << names[s] << "\n";
 
-    // UNCOMMENT when stats.h and risk.h are ready:
+    // when stats.h and risk.h are ready:
     // int n = numDays[s];
     // computeReturns(s);
     // cout << "VaR (" << CONFIDENCE * 100 << "%, 1 day):  "
@@ -165,11 +165,12 @@ void monteCarlo() {
 }
 
 
-// ---------- menu ----------
+// menu
 
 void showMenu() {
     cout << "\n";
-    cout << "QuantForge - KSE-30 trading and risk tool\n";
+    cout << "Welcome to QuantForge\n"
+    cout << "KSE-30 trading and risk tool\n";
     cout << "Stocks loaded: " << numStocks << "\n\n";
     cout << "1. Load stock data\n";
     cout << "2. Analyze a stock\n";
