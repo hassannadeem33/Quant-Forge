@@ -33,14 +33,23 @@ Run it from the QuantForge folder, otherwise it can't find the data files.
 ## Data
 
 Each stock is a CSV file in `data/` named TICKER.csv with the columns
-Date,Open,High,Low,Close,Volume, oldest first. There are 28 KMI-30 stocks,
-752 trading days each, from 2023-12-08 to 2026-12-04, with identical dates.
+Date,Open,High,Low,Close,Volume, oldest first. There are 30 KMI-30 stocks,
+733 trading days each, from 2023-12-08 to 2026-12-04, with identical dates.
 data.h reads only the Date and Close columns.
 
-Source: Yahoo Finance, downloaded once. Cleaned by removing glitch rows
-and by adjusting earlier prices for splits and bonus issues that Yahoo did
-not adjust (MARI, LUCK, SYS, MTL). Prices before a split are therefore
-smaller adjusted numbers. ENGROH and HUBC were not available.
+`data/KMI30.csv` is the KMI 30 index on the same dates and with the same
+columns. It is not a stock and is not loaded by data.h.
+
+Sources: 28 stocks come from Yahoo Finance. ENGROH, HUBC and the KMI 30
+index come from Investing.com because Yahoo does not carry them. These are
+not official PSX numbers.
+
+Cleaning: obviously wrong Yahoo rows were removed. Earlier prices were
+rescaled for splits or bonus issues that the data source did not adjust
+(MARI, LUCK, SYS, MTL). 19 days on which PSX was closed (zero volume in
+every stock) were removed. Yahoo prices are adjusted for splits and
+dividends, so old prices are lower than the quotes of the time. Returns
+are correct.
 
 ## Code
 
