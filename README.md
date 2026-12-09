@@ -1,8 +1,8 @@
 # QuantForge
 
-Our CS-110 semester project at NUST SEECS. It's a C++ program that runs in the terminal and lets you test trading ideas on PSX stock data.
+Our CS-110 semester project at NUST SEECS. It's a C++ program that runs in the terminal and lets you test trading ideas on PSX stock data (the KMI-30).
 
-Team Sprocketeers: Hassan Nadeem (TEAM LEAD), M. Abdullah, M Huzaifa Asim
+Team Sprocketeers: Hassan Nadeem (team lead), M. Abdullah, M Huzaifa Asim
 
 ## What is this
 
@@ -14,21 +14,32 @@ We wanted to build one where you can read all the code behind every number. No G
 
 - Stock stats: returns, volatility, drawdown, moving averages
 - Correlation between stocks
-- Split money across stocks (equal weights, min risk, best Sharpe)
 - Backtest 4 strategies with trading costs, compared to just holding
 - Risk numbers: VaR, CVaR, Sharpe, Sortino, beta
-- Monte Carlo simulation of future prices
+- Split money across stocks (equal weights, min risk, best Sharpe) - in progress
+- Monte Carlo simulation of future prices - in progress
+
+## Status
+
+- [x] Data cleaning and loading (30 stocks + index, 733 days)
+- [x] Stock stats (`stats.h`)
+- [x] Risk numbers (`risk.h`)
+- [x] Backtesting (`backtest.h`)
+- [ ] Portfolio weights (`portfolio.h`)
+- [ ] Monte Carlo (`montecarlo.h`)
+- [ ] Checking all results against Excel
+- [ ] Error handling pass
 
 ## Running it
 
 ```
 git clone https://github.com/<username>/QuantForge.git
 cd QuantForge
-g++ -std=c++17 main.cpp -o quantforge
+g++ -std=c++17 -Wall main.cpp -o quantforge
 ./quantforge
 ```
 
-Run it from the QuantForge folder, otherwise it can't find the data files.
+On Windows run `quantforge.exe`. Run it from the QuantForge folder, otherwise it can't find the data files.
 
 ## Data
 
@@ -57,14 +68,15 @@ Everything is in header files and you only compile `main.cpp`.
 
 - `common.h` has the shared arrays and constants
 - `data.h` loads the files
-- `stats.h`, `risk.h`, `portfolio.h`, `backtest.h`, `montecarlo.h` are one feature each
+- `stats.h`, `risk.h`, `backtest.h` are one feature each
+- `portfolio.h` and `montecarlo.h` are still being written
 
-We only used what we've learned in class: arrays, loops, functions and `<cmath>`.
+We only used what we've learned in class (arrays, loops, functions and `<cmath>`), plus basic file reading.
 
 ## Checking it works
 
-We compared volatility, correlation and VaR with Excel, and tested the backtester with cases where we already knew the answer (like buy-and-hold with zero costs).
+We are comparing volatility, correlation and VaR with Excel, and testing the backtester on cases where we already know the answer, like buy-and-hold with zero costs, and flat prices where nothing should trade.
 
 ## Be careful
 
-This is a student project. Past prices don't predict the future, our models are simple, and we only used a few stocks. Don't trade real money based on it.
+This is a student project. Past prices don't predict the future, our models are simple, and we only use 30 stocks and about three years of data, so results show how the tools work, not what will happen. The data is not official PSX data. Don't trade real money based on it.
