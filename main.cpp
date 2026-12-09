@@ -1,12 +1,6 @@
-// QuantForge - main.cpp
-// Team Sprocketeers, CS-110
-//
-// Compile only this file:  g++ -std=c++17 -Wall main.cpp -o quantforge
-// Run from the QuantForge folder so "data/" can be found.
-//
-// Data loading lives in data.h. Right now the menu, loading and error checks work.
-// When a teammate pushes their file, remove the // in front of
-// its #include and in front of the lines marked UNCOMMENT.
+// Data loading is in data.h. 
+
+
 
 #include <iostream>
 #include <iomanip>
@@ -15,17 +9,17 @@
 
 
 #include "data.h"    
-// #include "stats.h"        // UNCOMMENT when Abdullah pushes stats.h
-#include "risk.h"         // UNCOMMENT when Abdullah pushes risk.h
-// #include "portfolio.h"    // UNCOMMENT when Huzaifa pushes portfolio.h
-#include "backtest.h"     // UNCOMMENT when backtest.h is ready
-// #include "montecarlo.h"   // UNCOMMENT when Huzaifa pushes montecarlo.h
+// #include "stats.h"        // UNCOMMENT 
+#include "risk.h"         // UNCOMMENT 
+// #include "portfolio.h"    // UNCOMMENT 
+#include "backtest.h"     // UNCOMMENT
+// #include "montecarlo.h"   // UNCOMMENT 
 
 using namespace std;
 
 //input helpers
 
-// asks until the user types a whole number between low and high
+// asks until the user types a whole number between low and high, condition 
 int readInt(string prompt, int low, int high) {
     int x;
     while (true) {
@@ -75,23 +69,24 @@ void analyzeStock() {
     int n = numDays[s];
 
     cout << "\n" << names[s] << "\n";
-    cout << "Days of data:  " << n << "\n";
-    cout << "First price:   " << prices[s][0] << "\n";
-    cout << "Last price:    " << prices[s][n - 1] << "\n";
+    cout << "Days of data:" << n << "\n";
+    cout << "First price: " << prices[s][0] << "\n";
+    cout << "Last price:  " << prices[s][n - 1] << "\n";
 
-    // UNCOMMENT when stats.h is ready:
+    // UNCOMMENT when stats.h;
     // computeReturns(s);
     // double vol = volatility(returns[s], n - 1);
-    // cout << "Daily volatility:   " << vol * 100 << "%\n";
-    // cout << "Yearly volatility:  " << vol * sqrt((double)TRADING_DAYS) * 100 << "%\n";
-    // cout << "Max drawdown:       " << maxDrawdown(prices[s], n) * 100 << "%\n";
-    // cout << "20 day average:     " << movingAverage(prices[s], n - 1, 20) << "\n";
-    // cout << "50 day average:     " << movingAverage(prices[s], n - 1, 50) << "\n";
+    // cout << "Daily volatility:" << vol * 100 << "%\n";
+    // cout << "Yearly volatility:" << vol * sqrt((double)TRADING_DAYS) * 100 << "%\n";
+    // cout << "Max drawdown: " << maxDrawdown(prices[s], n) * 100 << "%\n";
+    // cout << "20 day average: " << movingAverage(prices[s], n - 1, 20) << "\n";
+    // cout << "50 day average: " << movingAverage(prices[s], n - 1, 50) << "\n";
 
     cout << "(more stats will show here once stats.h is added)\n";
 }
 
 // correlation between two stocks that the user picks
+// matric corelation, dependiing on icnrease or decrease
 void showCorrelation() {
     if (numStocks < 2) {
         cout << "\nNeed at least 2 stocks loaded.\n";
