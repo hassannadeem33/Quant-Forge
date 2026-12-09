@@ -6,14 +6,12 @@
 #include <iomanip>
 #include <cmath>
 #include "common.h"
-
-
 #include "data.h"    
-// #include "stats.h"        // UNCOMMENT 
-#include "risk.h"         // UNCOMMENT 
-// #include "portfolio.h"    // UNCOMMENT 
-#include "backtest.h"     // UNCOMMENT
-// #include "montecarlo.h"   // UNCOMMENT 
+#include "stats.h" 
+#include "risk.h"        
+// #include "portfolio.h"     
+#include "backtest.h"     
+// #include "montecarlo.h"    
 
 using namespace std;
 
