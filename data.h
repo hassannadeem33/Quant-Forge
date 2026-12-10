@@ -27,12 +27,12 @@ const string TICKERS[NUM_TICKERS] = {
 string dates[MAX_STOCKS][MAX_DAYS];   
 string startDate = "";                
 string endDate = "";                  
-//helper: get one column out of a CSV line
-// col counts from 0. Handles "1,234.50" (comma inside quotes) and the
+//helper get one column 
+// col counts from 0
 
 string getField(string line, int col) {
     string field = "";
-    int current = 0;          // which column we are in right now
+    int current = 0;          // column we are in
     bool inQuotes = false;
 
     for (int i = 0; i < (int)line.length(); i++) {
@@ -47,13 +47,12 @@ string getField(string line, int col) {
             field = field + c;
         }
     }
-    if (current == col) return field;           // our column was the last one
+    if (current == col) return field;           //our column was the last one
     return "";
 }
 
-
-// load one stock into row s of the arrays 
-// returns how many days were loaded (none if the file could not be opened)
+// loading one stock 
+// returns how many days were loaded EDGE CASES ADDED COMMIT: none if the file could not be opened)
 int loadOneStock(string ticker, int s) {
     string path = "data/" + ticker + ".csv";
     ifstream file(path.c_str());
