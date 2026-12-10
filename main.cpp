@@ -73,13 +73,14 @@ void analyzeStock() {
     cout << "First price: " << prices[s][0] << "\n";
     cout << "Last price:  " << prices[s][n - 1] << "\n";
 //stats file module 
-    computeReturns(s);
-    double vol = volatility(returns[s], n - 1);
+    calcReturns(prices[s], n, returns[s]);
+    double vol = calcStdDev(returns[s], n - 1);
     cout << "Daily volatility: " << vol * 100 << "%\n";
     cout << "Yearly volatility: " << vol * sqrt((double)TRADING_DAYS) * 100 << "%\n";
-    cout << "Max drawdown: " << maxDrawdown(prices[s], n) * 100 << "%\n";
-    cout << "20 day average: " << movingAverage(prices[s], n - 1, 20) << "\n";
-    cout << "50 day average: " << movingAverage(prices[s], n - 1, 50) << "\n";
+    int peakDay, troughDay;
+    cout << "Max drawdown: " << calcMaxDrawdown(prices[s], n, peakDay, troughDay) * 100 << "%\n";
+    cout << "20 day average: " << latestMovingAverage(prices[s], n, 20) << "\n";
+    cout << "50 day average: " << latestMovingAverage(prices[s], n, 50) << "\n";
 }
 
 // correlation between two stocks that the user picks
@@ -109,8 +110,8 @@ void showCorrelation() {
         return;
     }
 
-    computeReturns(a);
-    computeReturns(b);
+    calcReturns(prices[a], numDays[a], returns[a]);
+    calcReturns(prices[b], numDays[b], returns[b]);
 
     // start offsets so both use their most recent n returns
     int startA = numDays[a] - 1 - n;
@@ -119,7 +120,7 @@ void showCorrelation() {
     cout << "\nCorrelation of daily returns: " << names[a] << " and " << names[b] << "\n";
     cout << "Days used: " << n << "\n";
     cout << "Correlation: "
-         << correlation(returns[a] + startA, returns[b] + startB, n) << "\n";
+         << calcCorrelation(returns[a] + startA, returns[b] + startB, n) << "\n";
 
 }
 
@@ -136,7 +137,7 @@ void runBacktest() {
     int s = pickStock();
     if (s == -1) return;
     // backtest functions get called from here
-    backtestReport(prices[s], numDays[s], names[s], true);
+    runBacktestMenu(s);
 }
 
 void riskReport() {
@@ -151,9 +152,9 @@ void riskReport() {
         cout << "Not enough data for this stock (need at least 60 days).\n";
         return;
     }
-    computeReturns(s);
+    calcReturns(prices[s], n, returns[s]);
     cout << "VaR (" << CONFIDENCE * 100 << "%, 1 day):  "
-    << valueAtRisk(returns[s], n - 1, CONFIDENCE) * 100 << "%\n";
+    << historicalVaR(returns[s], n - 1, CONFIDENCE) * 100 << "%\n";
     cout << "Sharpe ratio:         "
           << sharpeRatio(returns[s], n - 1, RISK_FREE) << "\n";
 
