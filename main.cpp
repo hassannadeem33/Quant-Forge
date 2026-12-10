@@ -162,7 +162,7 @@ void monteCarlo() {
 
 void showMenu() {
     cout << "\n";
-    cout << "Welcome to QuantForge\n"
+    cout << "Welcome to QuantForge\n";
     cout << "KSE-30 trading and risk tool\n";
     cout << "Stocks loaded: " << numStocks << "\n\n";
     cout << "1. Load stock data\n";
