@@ -1,7 +1,4 @@
 // Data loading is in data.h. 
-
-
-
 #include <iostream>
 #include <iomanip>
 #include <cmath>
@@ -14,9 +11,7 @@
 // #include "montecarlo.h"    
 
 using namespace std;
-
 //input helpers
-
 // asks until the user types a whole number between low and high, condition 
 int readInt(string prompt, int low, int high) {
     int x;
@@ -27,7 +22,7 @@ int readInt(string prompt, int low, int high) {
             cin.clear();
             cin.ignore(1000, '\n');
             cout << "Please type a number.\n";
-        } else if (x < low || x > high) {
+        } else if (x < low || x >high) {
             cout << "Type a number from " << low << " to " << high << ".\n";
         } else {
             return x;
@@ -57,10 +52,7 @@ int pickStock() {
     }
     return readInt("Pick a stock: ", 1, numStocks) - 1;
 }
-
-
 //menu options
-
 void analyzeStock() {
     int s = pickStock();
     if (s == -1) return;
@@ -70,7 +62,6 @@ void analyzeStock() {
     cout << "Days of data:" << n << "\n";
     cout << "First price: " << prices[s][0] << "\n";
     cout << "Last price:  " << prices[s][n - 1] << "\n";
-
 //stats file module 
     computeReturns(s);
     double vol = volatility(returns[s], n - 1);
@@ -88,7 +79,6 @@ void showCorrelation() {
         cout << "\nNeed at least 2 stocks loaded.\n";
         return;
     }
-
     cout << "\nFirst stock:";
     int a = pickStock();
     cout << "\nSecond stock:";
