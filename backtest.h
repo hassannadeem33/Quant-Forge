@@ -59,16 +59,16 @@ void printBacktestSummary(string strategyName, string stockName, double initialC
     }
 
     cout << fixed << setprecision(2);
-    cout << "Backtest Report: " << strategyName << " (" << stockName << ")\n";
-    cout << "Days simulated:     " << daysTested << "\n";
-    cout << "Initial capital:    PKR " << initialCapital << "\n";
-    cout << "Final capital:      PKR " << finalCapital << "\n";
-    cout << "Total return:       " << totalReturn * 100.0 << "%\n";
-    cout << "Annualized return:  " << annualizedReturn * 100.0 << "%\n";
-    cout << "Max drawdown:       " << maxDD * 100.0 << "%\n";
-    cout << "Completed trades:   " << totalTrades << "\n";
-    cout << "Win rate:           " << winRate * 100.0 << "%\n";
-    cout << "Transaction cost:   " << TRADE_COST * 100.0 << "% + "
+    cout << "Backtest Report:" << strategyName << " (" << stockName << ")\n";
+    cout << "Days simulated:" << daysTested << "\n";
+    cout << "Initial capital: PKR " << initialCapital << "\n";
+    cout << "Final capital: PKR " << finalCapital << "\n";
+    cout << "Total return:" << totalReturn * 100.0 << "%\n";
+    cout << "Annualized return:" << annualizedReturn * 100.0 << "%\n";
+    cout << "Max drawdown:" << maxDD * 100.0 << "%\n";
+    cout << "Completed trades:" << totalTrades << "\n";
+    cout << "Win rate:" << winRate * 100.0 << "%\n";
+    cout << "Transaction cost:" << TRADE_COST * 100.0 << "% + "
          << SLIPPAGE * 100.0 << "% slippage per side\n";
 }
 
