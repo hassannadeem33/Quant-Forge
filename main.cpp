@@ -71,16 +71,14 @@ void analyzeStock() {
     cout << "First price: " << prices[s][0] << "\n";
     cout << "Last price:  " << prices[s][n - 1] << "\n";
 
-    // UNCOMMENT when stats.h;
-    // computeReturns(s);
-    // double vol = volatility(returns[s], n - 1);
-    // cout << "Daily volatility:" << vol * 100 << "%\n";
-    // cout << "Yearly volatility:" << vol * sqrt((double)TRADING_DAYS) * 100 << "%\n";
-    // cout << "Max drawdown: " << maxDrawdown(prices[s], n) * 100 << "%\n";
-    // cout << "20 day average: " << movingAverage(prices[s], n - 1, 20) << "\n";
-    // cout << "50 day average: " << movingAverage(prices[s], n - 1, 50) << "\n";
-
-    cout << "(more stats will show here once stats.h is added)\n";
+//stats file module 
+    computeReturns(s);
+    double vol = volatility(returns[s], n - 1);
+    cout << "Daily volatility:" << vol * 100 << "%\n";
+    cout << "Yearly volatility:" << vol * sqrt((double)TRADING_DAYS) * 100 << "%\n";
+    cout << "Max drawdown: " << maxDrawdown(prices[s], n) * 100 << "%\n";
+    cout << "20 day average: " << movingAverage(prices[s], n - 1, 20) << "\n";
+    cout << "50 day average: " << movingAverage(prices[s], n - 1, 50) << "\n";
 }
 
 // correlation between two stocks that the user picks
@@ -109,12 +107,11 @@ void showCorrelation() {
     cout << "\nCorrelation of daily returns: " << names[a] << " and " << names[b] << "\n";
     cout << "Days used: " << n << "\n";
 
-    // UNCOMMENT when stats.h is ready:
-    // computeReturns(a);
-    // computeReturns(b);
-    // cout << "Correlation: " << correlation(returns[a], returns[b], n) << "\n";
+    
+    computeReturns(a);
+    computeReturns(b);
+    cout << "Correlation: " << correlation(returns[a], returns[b], n) << "\n";
 
-    cout << "(correlation will show here once stats.h is added)\n";
 }
 
 void buildPortfolio() {
@@ -139,22 +136,21 @@ void riskReport() {
 
     cout << "\nRisk report: " << names[s] << "\n";
 
-    // when stats.h and risk.h are ready:
-    // int n = numDays[s];
-    // computeReturns(s);
-    // cout << "VaR (" << CONFIDENCE * 100 << "%, 1 day):  "
-    //      << valueAtRisk(returns[s], n - 1, CONFIDENCE) * 100 << "%\n";
-    // cout << "Sharpe ratio:         "
-    //      << sharpeRatio(returns[s], n - 1, RISK_FREE) << "\n";
+    
+    int n = numDays[s];
+    computeReturns(s);
+    cout << "VaR (" << CONFIDENCE * 100 << "%, 1 day):  "
+    << valueAtRisk(returns[s], n - 1, CONFIDENCE) * 100 << "%\n";
+    cout << "Sharpe ratio:         "
+          << sharpeRatio(returns[s], n - 1, RISK_FREE) << "\n";
 
-    cout << "(risk numbers will show here once risk.h is added)\n";
 }
 
 void monteCarlo() {
     int s = pickStock();
     if (s == -1) return;
     cout << "\nMonte Carlo is not added yet.\n";
-    // montecarlo functions get called from here
+    // montecarlo functions 
 }
 
 
