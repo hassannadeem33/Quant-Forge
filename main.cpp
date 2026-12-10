@@ -13,7 +13,7 @@
 
 using namespace std;
 //input helpers
-// asks until the user types a whole number between low and high, condition 
+// asks until the user types a whole number between low and high
 int readInt(string prompt, int low, int high) {
     int x;
     while (true) {
@@ -63,22 +63,27 @@ void analyzeStock() {
     if (s == -1) return;
     int n = numDays[s];
 
+    if (n < 60) {
+        cout << "\nNot enough data for this stock (need at least 60 days).\n";
+        return;
+    }
+
     cout << "\n" << names[s] << "\n";
-    cout << "Days of data:" << n << "\n";
+    cout << "Days of data: " << n << "\n";
     cout << "First price: " << prices[s][0] << "\n";
     cout << "Last price:  " << prices[s][n - 1] << "\n";
 //stats file module 
-computeReturns(s);
+    computeReturns(s);
     double vol = volatility(returns[s], n - 1);
-    cout << "Daily volatility:" << vol * 100 << "%\n";
-    cout << "Yearly volatility:" << vol * sqrt((double)TRADING_DAYS) * 100 << "%\n";
+    cout << "Daily volatility: " << vol * 100 << "%\n";
+    cout << "Yearly volatility: " << vol * sqrt((double)TRADING_DAYS) * 100 << "%\n";
     cout << "Max drawdown: " << maxDrawdown(prices[s], n) * 100 << "%\n";
     cout << "20 day average: " << movingAverage(prices[s], n - 1, 20) << "\n";
     cout << "50 day average: " << movingAverage(prices[s], n - 1, 50) << "\n";
 }
 
 // correlation between two stocks that the user picks
-// matric corelation, dependiing on icnrease or decrease
+// shows how closely their daily returns move together (-1 to +1)
 void showCorrelation() {
     if (numStocks < 2) {
         cout << "\nNeed at least 2 stocks loaded.\n";
@@ -98,6 +103,11 @@ void showCorrelation() {
     int n = numDays[a];
     if (numDays[b] < n) n = numDays[b];
     n = n - 1;    // number of returns
+
+    if (n < 60) {
+        cout << "\nNot enough data to compare these stocks (need at least 60 days).\n";
+        return;
+    }
 
     computeReturns(a);
     computeReturns(b);
@@ -125,8 +135,8 @@ void buildPortfolio() {
 void runBacktest() {
     int s = pickStock();
     if (s == -1) return;
-    cout << "\nBacktest is not added yet.\n";
     // backtest functions get called from here
+    backtestReport(prices[s], numDays[s], names[s], true);
 }
 
 void riskReport() {
@@ -137,6 +147,10 @@ void riskReport() {
 
     
     int n = numDays[s];
+    if (n < 60) {
+        cout << "Not enough data for this stock (need at least 60 days).\n";
+        return;
+    }
     computeReturns(s);
     cout << "VaR (" << CONFIDENCE * 100 << "%, 1 day):  "
     << valueAtRisk(returns[s], n - 1, CONFIDENCE) * 100 << "%\n";
@@ -157,8 +171,6 @@ void monteCarlo() {
 
 void showMenu() {
     cout << "\n";
-    cout << "Welcome to QuantForge\n";
-    cout << "KSE-30 trading and risk tool\n";
     cout << "Stocks loaded: " << numStocks << "\n\n";
     cout << "1. Load stock data\n";
     cout << "2. Analyze a stock\n";
@@ -172,6 +184,10 @@ void showMenu() {
 
 int main() {
     cout << fixed << setprecision(2);
+
+    cout << "\n";
+    cout << "Welcome to QuantForge\n";
+    cout << "KMI-30 trading and risk tool\n";
 
     loadData();
 
