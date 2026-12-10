@@ -2,6 +2,7 @@
 #include <iostream>
 #include <iomanip>
 #include <cmath>
+#include <cstdlib>
 #include "common.h"
 #include "data.h"    
 #include "stats.h" 
@@ -18,11 +19,15 @@ int readInt(string prompt, int low, int high) {
     while (true) {
         cout << prompt;
         cin >> x;
+        if (cin.eof()) exit(0);
         if (cin.fail()) {
             cin.clear();
             cin.ignore(1000, '\n');
             cout << "Please type a number.\n";
-        } else if (x < low || x >high) {
+            continue;
+        }
+        cin.ignore(1000, '\n');
+        if (x < low || x >high) {
             cout << "Type a number from " << low << " to " << high << ".\n";
         } else {
             return x;
@@ -94,13 +99,17 @@ void showCorrelation() {
     if (numDays[b] < n) n = numDays[b];
     n = n - 1;    // number of returns
 
-    cout << "\nCorrelation of daily returns: " << names[a] << " and " << names[b] << "\n";
-    cout << "Days used: " << n << "\n";
-
-    
     computeReturns(a);
     computeReturns(b);
-    cout << "Correlation: " << correlation(returns[a], returns[b], n) << "\n";
+
+    // start offsets so both use their most recent n returns
+    int startA = numDays[a] - 1 - n;
+    int startB = numDays[b] - 1 - n;
+
+    cout << "\nCorrelation of daily returns: " << names[a] << " and " << names[b] << "\n";
+    cout << "Days used: " << n << "\n";
+    cout << "Correlation: "
+         << correlation(returns[a] + startA, returns[b] + startB, n) << "\n";
 
 }
 
