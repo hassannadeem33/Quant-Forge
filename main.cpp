@@ -63,7 +63,7 @@ void analyzeStock() {
     cout << "First price: " << prices[s][0] << "\n";
     cout << "Last price:  " << prices[s][n - 1] << "\n";
 //stats file module 
-    computeReturns(s);
+void computeReturns(s);
     double vol = volatility(returns[s], n - 1);
     cout << "Daily volatility:" << vol * 100 << "%\n";
     cout << "Yearly volatility:" << vol * sqrt((double)TRADING_DAYS) * 100 << "%\n";
