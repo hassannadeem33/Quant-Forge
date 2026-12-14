@@ -7,9 +7,9 @@
 #include "data.h"    
 #include "stats.h" 
 #include "risk.h"        
-// #include "portfolio.h"     
+#include "portfolio.h"     
 #include "backtest.h"     
-// #include "montecarlo.h"    
+#include "montecarlo.h"    
 
 using namespace std;
 //input helpers
