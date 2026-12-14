@@ -16,7 +16,8 @@ double covMatrix[MAX_STOCKS][MAX_STOCKS];      //covMatrix[i][j] = covariance of
 int numReturns = 0;                            //how many daily returns each stock has
 
 //fills returns[s], meanReturn[s] and covMatrix for all loaded stocks.
-//call it once after loadData(), and again whenever the data is reloaded.
+//call it once after loadData(), and again whenever the data is reloaded
+
 //FUNCTION
 void buildStatsTables() {
     numReturns = 0;
@@ -115,7 +116,9 @@ double portfolioScore(double w[], int n, int mode) {
 
 // Fills w[0..n-1] with the best weights found.
 // mode 1 = minimum risk, mode 2 = best Sharpe. tries = how many moves to test.
-//FUNCITON void searchWeights(double w[], int n, int mode, int tries) {
+
+//FUNCTION 
+void searchWeights(double w[], int n, int mode, int tries) {
     if (n < 1 || n > MAX_STOCKS) return;
     setEqualWeights(w, n);
     if (n == 1) return;
