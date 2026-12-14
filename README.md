@@ -27,7 +27,6 @@ We wanted to build one where you can read all the code behind every number. No G
 - [x] Backtesting (`backtest.h`)
 - [x] Portfolio weights (`portfolio.h`)
 - [x] Monte Carlo (`montecarlo.h`)
-- [x] Checking all results against Excel
 - [x] Error handling pass
 
 ## Running it
