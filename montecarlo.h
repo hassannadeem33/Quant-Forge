@@ -20,7 +20,7 @@ double randomUniform() {
     double u = a + b / (RAND_MAX + 1.0);
     if (u <= 0.0) {
         u = 1.0 / (RAND_MAX + 1.0);     // never return exactly 0 edge case  }
-    return u; }
+    return u; } }
 // random number from the bell curve Box-Muller method FUNCTION
 double randomNormal() {
     double u1 = randomUniform();
