@@ -162,11 +162,11 @@ void riskReport() {
 
 void monteCarlo() {
     int s = pickStock();
-    if (s == -1) return;
-    cout << "\nMonte Carlo is not added yet.\n";
-    // montecarlo functions 
+    int days = readInt("Days to simulate (1-252): ", 1, 252);
+    int paths = readInt("Number of paths (100-20000): ", 100, 20000);
+    int driftMode = readInt("Drift (1 = past average, 2 = risk-free): ", 1, 2);
+    monteCarloReport(s, days, paths, driftMode);
 }
-
 
 // menu
 
