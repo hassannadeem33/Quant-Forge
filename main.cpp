@@ -129,8 +129,7 @@ void buildPortfolio() {
         cout << "\nNeed at least 2 stocks loaded.\n";
         return;
     }
-    cout << "\nPortfolio is not added yet.\n";
-    // portfolio functions get called from here
+    portfolioReport();
 }
 
 void runBacktest() {
@@ -144,24 +143,20 @@ void riskReport() {
     int s = pickStock();
     if (s == -1) return;
 
-    cout << "\nRisk report: " << names[s] << "\n";
-
-    
     int n = numDays[s];
     if (n < 60) {
         cout << "Not enough data for this stock (need at least 60 days).\n";
         return;
     }
     calcReturns(prices[s], n, returns[s]);
-    cout << "VaR (" << CONFIDENCE * 100 << "%, 1 day):  "
-    << historicalVaR(returns[s], n - 1, CONFIDENCE) * 100 << "%\n";
-    cout << "Sharpe ratio:         "
-          << sharpeRatio(returns[s], n - 1, RISK_FREE) << "\n";
+    // last 3 values: market array (not used), 0 = no market data, money invested
+    printRiskReport(names[s], returns[s], n - 1, returns[s], 0, 1000000);
 
 }
 
 void monteCarlo() {
     int s = pickStock();
+    if (s == -1) return;
     int days = readInt("Days to simulate (1-252): ", 1, 252);
     int paths = readInt("Number of paths (100-20000): ", 100, 20000);
     int driftMode = readInt("Drift (1 = past average, 2 = risk-free): ", 1, 2);
