@@ -262,24 +262,24 @@ void printRiskReport(string name, double r[], int n, double market[],
     cout.setf(ios::fixed);
     cout.precision(2);
     double rf = RISK_FREE_RATE;
-    cout << endl << "============= RISK REPORT: " << name << " ===============" << endl;
+    cout << endl << "RISK REPORT: " << name << " " << endl;
     cout << "Days of data        : " << n << endl;
     cout << "Invested            : " << valuePKR << " PKR" << endl;
     cout << "Risk-free rate      : " << rf * 100 << " % per year" << endl << endl;
-    cout << "=======> Return and risk <=======" << endl;
+    cout << "Return and risk" << endl;
     cout << "Annual return       : " << riskAnnualReturn(r, n) * 100 << " %" << endl;
     cout << "Annual volatility   : " << riskAnnualVolatility(r, n) * 100 << " %" << endl;
     cout << "Max drawdown        : " << riskMaxDrawdown(r, n) * 100 << " %" << endl;
     cout.precision(3);
-    cout << "Sharpe ratio        : " << sharpeRatio(r, n, rf) << endl;
-    cout << "Sortino ratio       : " << sortinoRatio(r, n, rf) << endl;
+    cout << "Sharpe ratio: " << sharpeRatio(r, n, rf) << endl;
+    cout << "Sortino ratio: " << sortinoRatio(r, n, rf) << endl;
     if (hasMarket == 1)
-        cout << "Beta vs market  : " << calcBeta(r, market, n) << endl;
+        cout << "Beta vs market: " << calcBeta(r, market, n) << endl;
     else
-        cout << "Beta vs market  : not available (no market data)" << endl;
+        cout << "Beta vs market: not available (no market data)" << endl;
     cout.precision(2);
  
-    cout << endl << "======== 1-day VaR and CVaR (loss % and loss in PKR) =======" << endl;
+    cout << endl << "1-day VaR and CVaR (loss % and loss in PKR)" << endl;
     double confs[2];
     confs[0] = RISK_CONFIDENCE;
     confs[1] = 0.99;
@@ -291,12 +291,12 @@ void printRiskReport(string name, double r[], int n, double market[],
         double p = parametricVaR(r, n, conf);
  
         cout << "[" << conf * 100 << "% confidence]" << endl;
-        cout << "  Historical VaR    : " << h * 100 << " %\t" << h * valuePKR << " PKR" << endl;
-        cout << "  Historical CVaR   : " << hc * 100 << " %\t" << hc * valuePKR << " PKR" << endl;
-        cout << "  Parametric VaR    : " << p * 100 << " %\t" << p * valuePKR << " PKR" << endl;
+        cout << "Historical VaR: " << h * 100 << " %\t" << h * valuePKR << " PKR" << endl;
+        cout << "Historical CVaR: " << hc * 100 << " %\t" << hc * valuePKR << " PKR" << endl;
+        cout << "Parametric VaR: " << p * 100 << " %\t" << p * valuePKR << " PKR" << endl;
     }
  
-    cout << endl << "=============== Stress tests ===============" << endl;
+    cout << endl << "Stress tests" << endl;
     if (n >= 10)
     {
         double w10 = stressWorstWindow(r, n, 10);
@@ -308,6 +308,4 @@ void printRiskReport(string name, double r[], int n, double market[],
     {
         double crash = calcBeta(r, market, n) * -0.20;
         cout << "Market falls 20%    : " << crash * 100 << " %\t" << crash * valuePKR << " PKR" << endl;
-    }
-    cout << "=====================================================" << endl;
-}
+    } }
