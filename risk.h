@@ -14,21 +14,17 @@ double riskMean(double a[],int n)
 {
 if (n<=0)
 {
-    return 0.0;
-}
+    return 0.0; }
 double sum=0.0;
 for (int i=0; i<n; i++)
 {
-    sum+=a[i];
-}
-return sum/n;
-} 
+    sum+=a[i]; }
+return sum/n; } 
 double riskCovariance(double a[],double b[],int n)
 {
     if (n <= 2)
     {
-        return 0.0;
-    }
+        return 0.0; }
     double meanA = riskMean(a, n);
     double meanB = riskMean(b, n);
     double sum = 0.0;
@@ -60,16 +56,12 @@ void riskSortWorst(double a[],int n,int k)
             if (a[j] < a[smallest])
             {
                 smallest = j;
-            }
-        }
+            } }
         if (smallest != i)
         {
             double temp = a[i];
             a[i] = a[smallest];
-            a[smallest] = temp;
-        }
-    }
-}
+            a[smallest] = temp; } } }
 int riskTailCount(int n,double confidence)
 {
     int k=(int)((1.0 -confidence)*n+0.000001);
@@ -97,9 +89,7 @@ double riskZScore(double confidence)
         if (diff < bestDiff)
         {
             bestDiff = diff;
-            best = i;
-        }
-    }
+            best = i; } }
     return zs[best];
 }
 double riskUniform()
@@ -232,9 +222,7 @@ void portfolioReturns(double allReturns[][RISK_MAX_DAYS], double weights[],
         double sum = 0.0;
         for (int i = 0; i < stocks; i++)
             sum = sum + weights[i] * allReturns[i][t];
-        result[t] = sum;
-    }
-}
+        result[t] = sum; } }
 double stressMarketCrash(double betas[], double weights[], int n, double marketShock)
 {
     double total = 0.0;
