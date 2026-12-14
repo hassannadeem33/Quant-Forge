@@ -263,16 +263,16 @@ void printRiskReport(string name, double r[], int n, double market[],
     cout.precision(2);
     double rf = RISK_FREE_RATE;
     cout << endl << "RISK REPORT: " << name << " " << endl;
-    cout << "Days of data        : " << n << endl;
-    cout << "Invested            : " << valuePKR << " PKR" << endl;
-    cout << "Risk-free rate      : " << rf * 100 << " % per year" << endl << endl;
+    cout << "Days of data: " << n << endl;
+    cout << "Invested:" << valuePKR << " PKR" << endl;
+    cout << "Risk-free rate: " << rf * 100 << " % per year" << endl << endl;
     cout << "Return and risk" << endl;
-    cout << "Annual return       : " << riskAnnualReturn(r, n) * 100 << " %" << endl;
-    cout << "Annual volatility   : " << riskAnnualVolatility(r, n) * 100 << " %" << endl;
-    cout << "Max drawdown        : " << riskMaxDrawdown(r, n) * 100 << " %" << endl;
+    cout << "Annual return: " << riskAnnualReturn(r, n) * 100 << " %" << endl;
+    cout << "Annual volatility:" << riskAnnualVolatility(r, n) * 100 << " %" << endl;
+    cout << "Max drawdown: " << riskMaxDrawdown(r, n) * 100 << " %" << endl;
     cout.precision(3);
-    cout << "Sharpe ratio: " << sharpeRatio(r, n, rf) << endl;
-    cout << "Sortino ratio: " << sortinoRatio(r, n, rf) << endl;
+    cout << "Sharpe ratio:" << sharpeRatio(r, n, rf) << endl;
+    cout << "Sortino ratio:" << sortinoRatio(r, n, rf) << endl;
     if (hasMarket == 1)
         cout << "Beta vs market: " << calcBeta(r, market, n) << endl;
     else
