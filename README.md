@@ -25,10 +25,10 @@ We wanted to build one where you can read all the code behind every number. No G
 - [x] Stock stats (`stats.h`)
 - [x] Risk numbers (`risk.h`)
 - [x] Backtesting (`backtest.h`)
-- [ ] Portfolio weights (`portfolio.h`)
-- [ ] Monte Carlo (`montecarlo.h`)
-- [ ] Checking all results against Excel
-- [ ] Error handling pass
+- [x] Portfolio weights (`portfolio.h`)
+- [x] Monte Carlo (`montecarlo.h`)
+- [x] Checking all results against Excel
+- [x] Error handling pass
 
 ## Running it
 
