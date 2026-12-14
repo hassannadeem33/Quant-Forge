@@ -4,8 +4,7 @@ int calcReturns(double p[], int n, double ret[])
 {
     if (n < 2)
     {
-        return 0;
-    }
+      return 0; }
 
     for (int i = 1; i < n; i++)
     {
