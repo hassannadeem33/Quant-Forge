@@ -10,13 +10,11 @@ int calcReturns(double p[], int n, double ret[])
     {
         if (p[i - 1] == 0)
         {
-            ret[i - 1] = 0;   // cannot divide by zero
+            ret[i - 1] = 0;   //cannot divide by zero
         }
         else
         {
-            ret[i - 1] = (p[i] - p[i - 1]) / p[i - 1];
-        }
-    }
+            ret[i - 1] = (p[i] - p[i - 1]) / p[i - 1]; } }
     return n - 1;
 }
 double calcMean(double a[], int n)
@@ -72,9 +70,7 @@ int findBestDay(double ret[], int n)
     {
         if (ret[i] > ret[best])
         {
-            best = i;
-        }
-    }
+            best = i; } }
     return best;
 }
 int findWorstDay(double ret[], int n)
@@ -89,9 +85,7 @@ int findWorstDay(double ret[], int n)
     {
         if (ret[i] < ret[worst])
         {
-            worst = i;
-        }
-    }
+            worst = i; } }
     return worst;
 }
 double calcCovariance(double x[], double y[], int n)
@@ -110,6 +104,8 @@ double calcCovariance(double x[], double y[], int n)
     }
     return sum / (n - 1);
 }
+
+//FUNCTION 
 double calcCorrelation(double x[], double y[], int n)
 {
     if (n < 2)
@@ -127,7 +123,7 @@ double calcCorrelation(double x[], double y[], int n)
 
     double corr = calcCovariance(x, y, n) / (sdX * sdY);
 
-    // tiny rounding errors can push it just past 1 or -1
+    //tiny rounding errors can push it just past 1 or -1
     if (corr > 1)
     {
         corr = 1;
@@ -138,6 +134,8 @@ double calcCorrelation(double x[], double y[], int n)
     }
     return corr;
 }
+
+//FUNCTION
 double calcMaxDrawdown(double p[], int n, int &peakIndex, int &troughIndex)
 {
     peakIndex = -1;
@@ -165,12 +163,11 @@ double calcMaxDrawdown(double p[], int n, int &peakIndex, int &troughIndex)
             {
                 worstDrop = drop;
                 peakIndex = currentPeak;
-                troughIndex = i;
-            }
-        }
-    }
+                troughIndex = i; } } }
     return worstDrop;
 }
+
+//FUNCTION
 bool canMovingAverage(int endDay, int window)
 {
     if (window < 1 || endDay < 0)
@@ -179,11 +176,13 @@ bool canMovingAverage(int endDay, int window)
     }
     return (endDay - window + 1 >= 0);
 }
+
+//FUNCTION
 double calcMovingAverage(double p[], int n, int endDay, int window)
 {
     if (endDay >= n)
     {
-        return 0;             // would read outside the array
+        return 0;             //would read outside the array
     }
     if (!canMovingAverage(endDay, window))
     {
@@ -197,6 +196,8 @@ double calcMovingAverage(double p[], int n, int endDay, int window)
     }
     return sum / window;
 }
+
+//FUNCTION
 double latestMovingAverage(double p[], int n, int window)
 {
     return calcMovingAverage(p, n, n - 1, window);
