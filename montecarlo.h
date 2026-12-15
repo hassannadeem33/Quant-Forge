@@ -180,7 +180,4 @@ void monteCarloReport(int s, int days, int paths, int driftMode) {
         int bars = bucket[b] * 40 / biggest;
         for (int k = 0; k < bars; k++) {
             cout << "#"; }
-        cout << " " << bucket[b] << "\n"; }
-
-    cout << "\nNote: this is only a what-if based on the past size of the price\n"
-         << "swings. Real prices have sudden jumps that this model cannot make.\n"; }
+        cout << " " << bucket[b] << "\n"; } }
